@@ -96,6 +96,14 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     def device_history(device_id: int, conn=Depends(get_conn)):
         return svc.history(conn, device_id)
 
+    @app.get("/meta")
+    def meta():
+        """Canonical vocabularies, so clients never hard-code them."""
+        from . import normalization as n
+        return {"countries": list(n.CANONICAL_COUNTRIES), "statuses": list(n.CANONICAL_STATUSES),
+                "manufacturers": list(n.CANONICAL_MANUFACTURERS), "device_types": list(n.DEVICE_TYPES),
+                "ai_provider": app.state.provider.name}
+
     @app.get("/summary")
     def summary(conn=Depends(get_conn)):
         return svc.summary(conn)

@@ -116,3 +116,9 @@ def test_editing_other_fields_of_a_record_with_existing_duplicate_is_allowed(cli
 
 def test_patch_nulls_optional_fields(client):
     assert client.patch("/devices/1", json={"assigned_to": None}).json()["assigned_to"] is None
+
+
+def test_meta_exposes_vocabularies_and_health(client):
+    m = client.get("/meta").json()
+    assert "Germany" in m["countries"] and "In Use" in m["statuses"] and m["ai_provider"] == "mock"
+    assert client.get("/health").json() == {"status": "ok"}
