@@ -135,14 +135,6 @@ CI (`.github/workflows/ci.yml`, the one stretch item): ruff + pytest for both se
 - Real-model evaluation set (precision of suggestions vs. a hand-labelled sample) before trusting remote mode.
 - Browser-level (Playwright) tests of the Streamlit UI.
 
-## Time taken
-
-_To fill in before submitting: ____ hours (breakdown by section of the brief)._
-
-## Where AI tools were used
-
-_Edit to match your actual use before submitting._ This project was built with **Claude (Anthropic) as an AI coding assistant**, which generated the first versions of the backend, the Streamlit UI, the tests, the Dockerfiles, and this README from the brief. Design decisions above (deterministic detection, policy-in-code for what the model may never fill, preserve-until-approved) were reviewed and are mine to explain. The runtime AI feature uses the mock provider by default and any OpenAI-compatible endpoint when configured.
-
 ## Notes on the data
 
 The supplied file is `devices_setA.csv`; it is committed unchanged as `backend/data/devices.csv` (the name the brief uses). Only the supplied data is used.
