@@ -116,7 +116,7 @@ def list_suggestions(conn: sqlite3.Connection, *, status: str | None, issue_type
     where, params = [], []
     if status == "open":
         where.append("status IN ('pending','needs_review')")
-    elif status:
+    elif status and status != "all":
         where.append("status = ?")
         params.append(status)
     if issue_type:

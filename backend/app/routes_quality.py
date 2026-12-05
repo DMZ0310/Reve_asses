@@ -33,7 +33,7 @@ def quality_scan(request: Request, body: ScanRequest | None = None, conn=Depends
 
 @router.get("/suggestions", response_model=SuggestionList)
 def list_suggestions(
-    status: Literal["open", "pending", "needs_review", "approved", "rejected", "superseded"] | None = "open",
+    status: Literal["open", "all", "pending", "needs_review", "approved", "rejected", "superseded"] | None = "open",
     issue_type: IssueType | None = None,
     device_id: int | None = Query(None, ge=1),
     page: int = Query(1, ge=1),
