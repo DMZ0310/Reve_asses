@@ -1,5 +1,4 @@
 """The human-approval contract: nothing changes without an explicit approve."""
-import pytest
 
 from app.ai.providers import ProviderTimeout
 from tests.conftest import FakeProvider
@@ -242,5 +241,5 @@ def test_real_dataset_end_to_end(client):
     for s in pend["items"][:10]:
         assert client.post(f"/suggestions/{s['id']}/approve").status_code == 200
     after = snapshot(client)
-    assert sum(a != b for a, b in zip(before, after)) <= 10 and before != after
+    assert sum(a != b for a, b in zip(before, after, strict=True)) <= 10 and before != after
     assert client.get("/quality/report").json()["total_issues"] == 139 - 10        # each approval clears exactly one issue

@@ -1,0 +1,31 @@
+# docker compose up --build   ->   UI http://localhost:8501   API docs http://localhost:8000/docs
+# Settings come from the environment or a local .env file (copy .env.example). Defaults need no key.
+services:
+  backend:
+    build: ./backend
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_URL: ${LLM_API_URL:-https://api.openai.com/v1/chat/completions}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+    ports:
+      - "8000:8000"
+    volumes:
+      - assetdesk-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  assetdesk-data:

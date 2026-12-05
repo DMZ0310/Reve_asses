@@ -4,9 +4,16 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, Request
 
-from . import quality, suggestions as sg
+from . import quality
+from . import suggestions as sg
 from .schemas import (
-    ApproveRequest, IssueType, RejectRequest, ScanRequest, ScanResult, SuggestionList, SuggestionOut,
+    ApproveRequest,
+    IssueType,
+    RejectRequest,
+    ScanRequest,
+    ScanResult,
+    SuggestionList,
+    SuggestionOut,
 )
 
 router = APIRouter(tags=["data quality"])

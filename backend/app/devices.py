@@ -8,9 +8,17 @@ import sqlite3
 
 from .db import utcnow
 from .normalization import (
-    CANONICAL_COUNTRIES, CANONICAL_MANUFACTURERS, CANONICAL_STATUSES, DEVICE_TYPES,
-    derive_fields, is_iso_date, normalize_country, normalize_manufacturer, normalize_status,
-    parse_date, serial_key,
+    CANONICAL_COUNTRIES,
+    CANONICAL_MANUFACTURERS,
+    CANONICAL_STATUSES,
+    DEVICE_TYPES,
+    derive_fields,
+    is_iso_date,
+    normalize_country,
+    normalize_manufacturer,
+    normalize_status,
+    parse_date,
+    serial_key,
 )
 
 EDITABLE = (

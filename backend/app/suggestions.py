@@ -83,7 +83,7 @@ def scan(conn: sqlite3.Connection, provider: Provider, issue_types: list[str] | 
         work.setdefault(i.cache_key or ("row", *i.key), i)
     keys = list(work)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        outcomes = dict(zip(keys, pool.map(lambda k: _ask(provider, work[k]), keys)))
+        outcomes = dict(zip(keys, pool.map(lambda k: _ask(provider, work[k]), keys), strict=True))
 
     created: dict[str, int] = {}
     failures = 0

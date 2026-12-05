@@ -315,4 +315,5 @@ def main() -> None:
     {"Dashboard": page_dashboard, "Devices": page_devices, "AI review": page_review}[page]()
 
 
-main()
+if __name__ == "__main__":  # Streamlit runs the script as __main__; tests can import the module
+    main()

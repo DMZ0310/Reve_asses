@@ -14,7 +14,11 @@ import httpx
 
 from ..config import Settings
 from ..normalization import (
-    COUNTRY_ALIASES, MANUFACTURER_ALIASES, STATUS_ALIASES, lookup, parse_date,
+    COUNTRY_ALIASES,
+    MANUFACTURER_ALIASES,
+    STATUS_ALIASES,
+    lookup,
+    parse_date,
 )
 from ..quality import ALLOWED_VALUES, Issue
 from .validation import SuggestionRejected, parse_model_json

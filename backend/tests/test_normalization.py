@@ -1,7 +1,11 @@
 import pytest
 
 from app.normalization import (
-    is_missing_serial, normalize_country, normalize_manufacturer, normalize_status, parse_date,
+    is_missing_serial,
+    normalize_country,
+    normalize_manufacturer,
+    normalize_status,
+    parse_date,
 )
 
 

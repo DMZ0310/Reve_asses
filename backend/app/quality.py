@@ -7,8 +7,16 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .normalization import (
-    CANONICAL_COUNTRIES, CANONICAL_MANUFACTURERS, CANONICAL_STATUSES, COUNTRY_ALIASES,
-    MANUFACTURER_ALIASES, STATUS_ALIASES, is_missing_serial, lookup, parse_date, serial_key,
+    CANONICAL_COUNTRIES,
+    CANONICAL_MANUFACTURERS,
+    CANONICAL_STATUSES,
+    COUNTRY_ALIASES,
+    MANUFACTURER_ALIASES,
+    STATUS_ALIASES,
+    is_missing_serial,
+    lookup,
+    parse_date,
+    serial_key,
 )
 
 # issue_type -> (field the fix would change, may the AI propose a value?)

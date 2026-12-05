@@ -1,18 +1,18 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from typing import Iterator
+from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
-from typing import Literal
 
 from . import devices as svc
+from .ai.providers import Provider, build_provider
 from .config import Settings
 from .db import connect, init_db
 from .importer import import_if_empty
-from .ai.providers import Provider, build_provider
 from .schemas import DeviceList, DeviceOut, DeviceUpdate, HistoryEntry
 
 log = logging.getLogger("assetdesk")
